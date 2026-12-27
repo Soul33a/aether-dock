@@ -114,8 +114,9 @@ $form.FormBorderStyle = "FixedDialog"
 $form.MaximizeBox = $false
 $form.MinimizeBox = $true
 $form.StartPosition = "CenterScreen"
-$form.ClientSize = New-Object System.Drawing.Size(380, 248)
-$form.Font = New-Object System.Drawing.Font("Segoe UI", 9)
+$form.ClientSize = New-Object System.Drawing.Size(400, 280)
+$form.BackColor = [System.Drawing.Color]::White
+$form.Font = New-Object System.Drawing.Font("Segoe UI", 10)
 
 $hint = New-Object System.Windows.Forms.Label
 $hint.SetBounds(16, 12, 348, 36)
@@ -158,8 +159,12 @@ $reset.SetBounds(136, 206, 110, 28)
 $reset.Text = "Restore"
 
 $status = New-Object System.Windows.Forms.Label
-$status.SetBounds(254, 210, 110, 22)
-$status.Text = ""
+$status.SetBounds(254, 210, 130, 22)
+$status.Text = "Starting"
+
+$form.Controls.AddRange(@(
+    $hint, $marginLabel, $margin, $radiusLabel, $radius, $startup, $pill, $reset, $status
+))
 
 function Update-Bar {
     $marginLabel.Text = "Margin  $($margin.Value)"
